@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Her Majesty's Quiz — Poverty Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:     #07080a;
+    --deep:      #0d0f14;
+    --dark:      #131620;
+    --navy:      #0b1230;
+    --indigo:    #1a1f5e;
+    --royal:     #2e2fa8;
+    --violet:    #5b3fa6;
+    --lavender:  #9b72cf;
+    --silver:    #d4c9f0;
+    --gold:      #c9a22a;
+    --golden:    #e8c85a;
+    --cream:     #f0eaf8;
+    --parchment: #faf5ff;
+    --glow-v:    0 0 32px rgba(91,63,166,0.5), 0 0 80px rgba(46,47,168,0.2);
+    --glow-gold: 0 0 20px rgba(232,200,90,0.4);
+    --border-v:  1px solid rgba(91,63,166,0.3);
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%235b3fa6' opacity='0.85'/%3E%3C/svg%3E") 10 10, auto;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 80% 55% at 15% 10%, rgba(27,31,94,0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 90%, rgba(91,63,166,0.4) 0%, transparent 55%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, #07080a 0%, #0d0f14 100%);
+    pointer-events:none;
+  }
+  body::after {
+    content:'';
+    position:fixed; inset:0; z-index:1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none; opacity:0.5;
+  }
+
+  /* Stars */
+  .stars { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+  .star {
+    position:absolute;
+    background:#fff;
+    border-radius:50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:0.1;transform:scale(1);}
+    50%{opacity:0.8;transform:scale(1.4);}
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--indigo);border-radius:3px;}
+
+  /* ── ORNAMENT ── */
+  .ornament{text-align:center;margin:12px 0;opacity:0.55;}
+  .ornament svg{width:280px;height:20px;}
+
+  /* ── WRAPPER ── */
+  #app{position:relative;z-index:10;max-width:860px;margin:0 auto;padding:20px 16px 60px;}
+
+  /* ── HEADER ── */
+  header{text-align:center;padding:50px 20px 36px;position:relative;}
+  .crown{
+    font-size:3rem;line-height:1;
+    animation:float 4s ease-in-out infinite;
+    display:block;margin-bottom:10px;
+    filter:drop-shadow(0 0 18px rgba(232,200,90,0.75));
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .dedication{
+    font-family:'Cinzel',serif;font-size:0.74rem;
+    letter-spacing:0.32em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:16px;opacity:0.85;
+  }
+  h1{
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(1.5rem,5vw,2.8rem);
+    font-weight:900;
+    background:linear-gradient(135deg, var(--golden) 0%, var(--cream) 40%, var(--golden) 70%, var(--gold) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    line-height:1.25;margin-bottom:10px;letter-spacing:0.04em;
+    filter:drop-shadow(0 2px 14px rgba(232,200,90,0.3));
+  }
+  .subtitle{
+    font-family:'EB Garamond',serif;font-style:italic;
+    font-size:1.1rem;color:var(--lavender);opacity:0.9;letter-spacing:0.05em;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:28px 0 32px;}
+  .stat-pill{
+    background:linear-gradient(135deg,rgba(27,31,94,0.9),rgba(13,15,20,0.9));
+    border:var(--border-v);border-radius:50px;
+    padding:8px 22px;
+    font-family:'Cinzel',serif;font-size:0.77rem;letter-spacing:0.12em;color:var(--golden);
+    display:flex;align-items:center;gap:8px;
+    box-shadow:var(--glow-v);transition:box-shadow 0.3s;
+  }
+  .stat-pill .val{color:var(--cream);font-family:'EB Garamond',serif;font-size:1rem;font-style:italic;}
+
+  /* ── PROGRESS ── */
+  .progress-wrap{
+    background:rgba(255,255,255,0.04);border-radius:50px;height:6px;
+    margin-bottom:36px;overflow:hidden;border:1px solid rgba(91,63,166,0.15);
+  }
+  .progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,var(--navy),var(--violet),var(--golden));
+    border-radius:50px;transition:width 0.6s cubic-bezier(.4,0,.2,1);
+    box-shadow:0 0 12px rgba(91,63,166,0.7);
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label{
+    font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.35em;
+    text-transform:uppercase;color:var(--lavender);text-align:center;
+    margin-bottom:24px;opacity:0.75;
+  }
+
+  /* ── CARD ── */
+  .q-card{
+    background:linear-gradient(145deg,rgba(19,22,32,0.97),rgba(13,15,20,0.97));
+    border:1px solid rgba(91,63,166,0.22);border-radius:20px;
+    padding:36px 40px;margin-bottom:20px;position:relative;overflow:hidden;
+    box-shadow:0 8px 40px rgba(0,0,0,0.55),inset 0 1px 0 rgba(232,200,90,0.06);
+    animation:cardIn 0.5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .q-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--violet),var(--gold),var(--violet),transparent);
+    opacity:0.55;
+  }
+  .q-card::after{
+    content:attr(data-q);position:absolute;right:20px;top:16px;
+    font-family:'Cinzel Decorative',serif;font-size:0.68rem;
+    color:rgba(91,63,166,0.3);letter-spacing:0.1em;
+  }
+  .q-num{font-family:'Cinzel',serif;font-size:0.64rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:13px;opacity:0.7;}
+  .q-text{font-size:1.12rem;line-height:1.72;color:var(--parchment);margin-bottom:22px;font-weight:500;}
+
+  /* ── OPTIONS ── */
+  .options{display:grid;gap:10px;}
+  .option{
+    display:flex;align-items:flex-start;gap:14px;
+    background:rgba(255,255,255,0.025);
+    border:1px solid rgba(91,63,166,0.15);border-radius:12px;
+    padding:14px 18px;cursor:pointer;transition:all 0.25s ease;
+    font-size:1rem;color:var(--cream);line-height:1.5;
+    position:relative;overflow:hidden;
+  }
+  .option::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(91,63,166,0.1),transparent);
+    opacity:0;transition:opacity 0.25s;border-radius:12px;
+  }
+  .option:hover{border-color:rgba(91,63,166,0.55);transform:translateX(4px);}
+  .option:hover::before{opacity:1;}
+  .option:hover .opt-letter{background:var(--indigo);color:var(--golden);}
+  .opt-letter{
+    min-width:28px;height:28px;border-radius:50%;
+    background:rgba(91,63,166,0.12);border:1px solid rgba(91,63,166,0.3);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-size:0.7rem;font-weight:700;color:var(--lavender);
+    flex-shrink:0;margin-top:2px;transition:all 0.25s;
+  }
+  .option.correct{background:rgba(0,80,40,0.25);border-color:rgba(0,200,100,0.4);}
+  .option.correct .opt-letter{background:#064d2a;color:#4dffa3;border-color:#0d7a44;}
+  .option.wrong{background:rgba(100,10,60,0.25);border-color:rgba(220,80,180,0.4);}
+  .option.wrong .opt-letter{background:#4a0a3a;color:#ff80d0;border-color:#8b1570;}
+  .option.selected{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet),inset 0 0 12px rgba(91,63,166,0.08);}
+  .option.disabled{cursor:default;pointer-events:none;}
+
+  /* ── FEEDBACK ── */
+  .feedback{margin-top:16px;padding:14px 18px;border-radius:10px;font-style:italic;font-size:0.95rem;line-height:1.6;animation:fadeIn 0.4s ease;display:none;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .feedback.show{display:block;}
+  .feedback.correct-fb{background:rgba(0,80,40,0.2);border:1px solid rgba(0,200,100,0.2);color:#7dffc0;}
+  .feedback.wrong-fb{background:rgba(100,10,60,0.2);border:1px solid rgba(200,50,150,0.2);color:#ffaadd;}
+
+  /* ── BUTTONS ── */
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .btn{
+    font-family:'Cinzel',serif;font-size:0.77rem;letter-spacing:0.2em;
+    text-transform:uppercase;padding:13px 32px;border-radius:50px;border:none;
+    cursor:pointer;transition:all 0.3s ease;position:relative;overflow:hidden;
+  }
+  .btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.06);opacity:0;transition:opacity 0.2s;}
+  .btn:hover::after{opacity:1;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--navy),var(--indigo));
+    color:var(--golden);
+    box-shadow:0 4px 20px rgba(46,47,168,0.5),var(--glow-v);
+    border:1px solid rgba(201,162,42,0.25);
+  }
+  .btn-primary:hover{box-shadow:0 6px 30px rgba(91,63,166,0.65),var(--glow-v);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(240,234,248,0.18);}
+  .btn-ghost:hover{border-color:rgba(91,63,166,0.5);color:var(--lavender);}
+
+  /* ── SCREENS ── */
+  .screen{animation:screenIn 0.6s ease both;}
+  @keyframes screenIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hidden{display:none!important;}
+
+  /* ── LANDING ── */
+  #landing{text-align:center;padding-top:20px;}
+  .lore-block{
+    background:linear-gradient(135deg,rgba(27,31,94,0.5),rgba(13,15,20,0.7));
+    border:var(--border-v);border-radius:16px;
+    padding:28px 32px;font-style:italic;color:var(--cream);font-size:1.05rem;line-height:1.8;
+    position:relative;box-shadow:var(--glow-v);margin-bottom:32px;max-width:560px;margin-inline:auto;
+  }
+  .lore-block::before{content:'❝';position:absolute;top:-14px;left:22px;font-size:2.2rem;color:var(--violet);opacity:0.6;font-family:'EB Garamond',serif;}
+  .section-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 32px;}
+  .s-pill{
+    background:rgba(27,31,94,0.5);border:1px solid rgba(91,63,166,0.2);
+    border-radius:50px;padding:5px 14px;
+    font-family:'Cinzel',serif;font-size:0.61rem;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;
+  }
+
+  /* ── NAV ROW ── */
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+  .q-counter{font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.25em;color:var(--gold);opacity:0.7;}
+  .timer-badge{
+    background:rgba(27,31,94,0.8);border:1px solid rgba(91,63,166,0.3);border-radius:50px;
+    padding:6px 18px;font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.15em;color:var(--golden);transition:color 0.3s;
+  }
+  .timer-badge.urgent{color:#ff80d0;border-color:rgba(220,80,180,0.5);animation:pulse 0.8s ease infinite alternate;}
+  @keyframes pulse{from{opacity:1}to{opacity:0.55}}
+
+  /* ── RESULTS ── */
+  #results{text-align:center;padding:20px 0;}
+  .score-ring{
+    width:180px;height:180px;border-radius:50%;
+    background:conic-gradient(var(--violet) var(--pct), rgba(255,255,255,0.05) 0);
+    margin:32px auto;display:flex;align-items:center;justify-content:center;position:relative;
+    box-shadow:var(--glow-v),0 0 0 4px rgba(91,63,166,0.15);
+    animation:ringIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes ringIn{from{transform:scale(0.6) rotate(-90deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+  .score-ring::before{content:'';position:absolute;inset:14px;border-radius:50%;background:var(--deep);}
+  .score-inner{position:relative;z-index:2;text-align:center;}
+  .score-big{
+    font-family:'Cinzel Decorative',serif;font-size:2.4rem;font-weight:900;
+    background:linear-gradient(135deg,var(--golden),var(--cream));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;
+  }
+  .score-label{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.25em;color:var(--gold);text-transform:uppercase;margin-top:4px;opacity:0.7;}
+  .verdict-title{
+    font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,4vw,2rem);
+    background:linear-gradient(135deg,var(--golden),var(--lavender));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;
+  }
+  .verdict-msg{font-style:italic;font-size:1.05rem;color:var(--cream);opacity:0.8;max-width:500px;margin:0 auto 32px;line-height:1.75;}
+  .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0;text-align:center;}
+  .r-tile{background:rgba(19,22,32,0.9);border:1px solid rgba(91,63,166,0.2);border-radius:14px;padding:18px 12px;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+  .r-tile .rv{font-family:'Cinzel Decorative',serif;font-size:1.6rem;font-weight:700;color:var(--golden);line-height:1;margin-bottom:6px;}
+  .r-tile .rl{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--lavender);text-transform:uppercase;opacity:0.8;}
+
+  /* ── REVIEW ── */
+  .review-card{
+    background:linear-gradient(145deg,rgba(19,22,32,0.97),rgba(13,15,20,0.97));
+    border-radius:18px;padding:28px 34px;margin-bottom:16px;
+    border:1px solid rgba(91,63,166,0.15);position:relative;overflow:hidden;
+    animation:cardIn 0.4s ease both;
+  }
+  .review-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .review-card.r-correct::before{background:linear-gradient(90deg,transparent,#00b360,transparent);}
+  .review-card.r-wrong::before{background:linear-gradient(90deg,transparent,var(--violet),transparent);}
+  .review-tag{
+    font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+    padding:3px 12px;border-radius:50px;display:inline-block;margin-bottom:12px;
+  }
+  .r-correct .review-tag{background:rgba(0,80,40,0.3);color:#4dffa3;border:1px solid rgba(0,200,100,0.25);}
+  .r-wrong   .review-tag{background:rgba(100,10,60,0.3);color:#ff80d0;border:1px solid rgba(220,80,180,0.25);}
+  .review-q{font-size:1rem;color:var(--parchment);line-height:1.65;margin-bottom:12px;font-weight:500;}
+  .review-opts{display:flex;flex-direction:column;gap:6px;}
+  .rev-opt{padding:8px 14px;border-radius:8px;font-size:0.92rem;color:var(--cream);border:1px solid transparent;}
+  .rev-opt.ans-correct{background:rgba(0,80,40,0.2);border-color:rgba(0,200,100,0.3);color:#7dffc0;}
+  .rev-opt.ans-wrong{background:rgba(100,10,60,0.2);border-color:rgba(220,80,180,0.3);color:#ffaadd;}
+  .rev-opt.ans-normal{background:rgba(255,255,255,0.025);}
+
+  footer{text-align:center;padding:20px;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;color:rgba(91,63,166,0.4);text-transform:uppercase;}
+
+  @media(max-width:600px){
+    .q-card{padding:22px 18px;}
+    .review-card{padding:18px 16px;}
+    h1{font-size:1.45rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div id="app">
+
+  <!-- ═══ LANDING ═══ -->
+  <div id="landing" class="screen">
+    <header>
+      <span class="crown">♛</span>
+      <div class="dedication">For Her Majesty — Mehul — The Empress of Knowledge</div>
+      <h1>Her Majesty's Royal Trial</h1>
+      <p class="subtitle">Chapter: Poverty — A Knight's Examination</p>
+      <div class="ornament">
+        <svg viewBox="0 0 280 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="110" y2="10" stroke="url(#gl1)" stroke-width="1"/>
+          <circle cx="140" cy="10" r="6" fill="#5b3fa6" opacity="0.7"/>
+          <circle cx="140" cy="10" r="3" fill="#e8c85a" opacity="0.9"/>
+          <circle cx="116" cy="10" r="2.5" fill="#5b3fa6" opacity="0.4"/>
+          <circle cx="164" cy="10" r="2.5" fill="#5b3fa6" opacity="0.4"/>
+          <line x1="170" y1="10" x2="280" y2="10" stroke="url(#gl2)" stroke-width="1"/>
+          <defs>
+            <linearGradient id="gl1" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5b3fa6" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#5b3fa6" stop-opacity="0.6"/>
+            </linearGradient>
+            <linearGradient id="gl2" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5b3fa6" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#5b3fa6" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <div style="max-width:560px;margin:0 auto;">
+      <div class="lore-block">
+        The night is deep and the kingdom sleeps, save for one valiant soul —<br/>
+        <em>thee</em>, the knight who kneels before Her Majesty <em>Mehul</em>.<br/>
+        She commands thee to face the scrolls of <em>Poverty</em>, and prove<br/>
+        thine worth beneath the stars of wisdom. Arise, champion. ⚔
+      </div>
+
+      <div class="section-pills">
+        <span class="s-pill">⚜ Meaning & Definition</span>
+        <span class="s-pill">⚜ Calorie Criteria</span>
+        <span class="s-pill">⚜ Relative Poverty</span>
+        <span class="s-pill">⚜ Poverty Line</span>
+        <span class="s-pill">⚜ History</span>
+        <span class="s-pill">⚜ Poverty Trends</span>
+        <span class="s-pill">⚜ Rural vs Urban</span>
+        <span class="s-pill">⚜ Inter-State</span>
+        <span class="s-pill">⚜ International</span>
+        <span class="s-pill">⚜ Causes</span>
+        <span class="s-pill">⚜ Schemes & Programmes</span>
+        <span class="s-pill">⚜ Evaluation</span>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill">⚔ Questions <span class="val">105</span></div>
+        <div class="stat-pill">♛ Sections <span class="val">15</span></div>
+        <div class="stat-pill">⏳ Timer <span class="val">30s each</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">♛ &nbsp; Begin the Trial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quiz" class="hidden screen">
+    <div class="nav-row">
+      <div class="q-counter" id="qCounter">Question 1 of 105</div>
+      <div class="timer-badge" id="timerBadge">⏳ 30s</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:1%"></div>
+    </div>
+    <div class="section-label" id="sectionLabel">Section — Meaning & Definition</div>
+    <div class="q-card" id="qCard" data-q="">
+      <div class="q-num" id="qNum">Question I</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="skipQuestion()">Skip ➤</button>
+      <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next ➤</button>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS ═══ -->
+  <div id="results" class="hidden screen">
+    <div class="ornament">
+      <svg viewBox="0 0 280 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="10" x2="110" y2="10" stroke="url(#gl1b)" stroke-width="1"/>
+        <circle cx="140" cy="10" r="6" fill="#5b3fa6" opacity="0.7"/>
+        <circle cx="140" cy="10" r="3" fill="#e8c85a" opacity="0.9"/>
+        <line x1="170" y1="10" x2="280" y2="10" stroke="url(#gl2b)" stroke-width="1"/>
+        <defs>
+          <linearGradient id="gl1b" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5b3fa6" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#5b3fa6" stop-opacity="0.6"/>
+          </linearGradient>
+          <linearGradient id="gl2b" x1="0" y1="0" x2="110" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5b3fa6" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#5b3fa6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <h2 class="verdict-title" id="verdictTitle">Trial Complete</h2>
+    <p class="verdict-msg" id="verdictMsg"></p>
+    <div class="score-ring" id="scoreRing">
+      <div class="score-inner">
+        <div class="score-big" id="scoreBig">—</div>
+        <div class="score-label">Score</div>
+      </div>
+    </div>
+    <div class="result-grid">
+      <div class="r-tile"><div class="rv" id="rCorrect">—</div><div class="rl">Correct</div></div>
+      <div class="r-tile"><div class="rv" id="rWrong">—</div><div class="rl">Wrong</div></div>
+      <div class="r-tile"><div class="rv" id="rSkipped">—</div><div class="rl">Skipped</div></div>
+      <div class="r-tile"><div class="rv" id="rPct">—</div><div class="rl">Accuracy</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showReview()">📜 Review Answers</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">⚔ Try Again</button>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW ═══ -->
+  <div id="review" class="hidden screen">
+    <header style="text-align:center;margin-bottom:36px;">
+      <span class="crown" style="font-size:2rem">📜</span>
+      <h2 style="font-family:'Cinzel Decorative',serif;font-size:1.55rem;background:linear-gradient(135deg,var(--golden),var(--lavender));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">The Royal Scroll of Answers</h2>
+    </header>
+    <div id="reviewList"></div>
+    <div class="btn-row" style="margin-top:32px;">
+      <button class="btn btn-primary" onclick="showResults()">← Back to Results</button>
+      <button class="btn btn-ghost" onclick="restartQuiz()">⚔ Try Again</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with devotion ♛ For Her Majesty Mehul — Knight's Pledge &copy; 2025</footer>
+
+<script>
+const questions = [
+  // Section A: Meaning & Definition
+  {s:"Meaning & Definition",q:"Poverty means:",o:["Inability to get luxury goods","Inability to get minimum consumption for life, health and efficiency","Inability to travel abroad","Inability to pay income tax"],a:1},
+  {s:"Meaning & Definition",q:"Which of the following is NOT a basic requirement of life according to the chapter?",o:["Food","Clothing","Smartphone","Health"],a:2},
+  {s:"Meaning & Definition",q:"Poverty and fall in productivity are:",o:["Independent","Interdependent","Not related","None of the above"],a:1},
+  {s:"Meaning & Definition",q:"Absolute poverty is measured keeping in view:",o:["Economic conditions of other countries","Economic conditions of the same country","Global average income","Stock market performance"],a:1},
+  {s:"Meaning & Definition",q:"Relative poverty is based on comparison of:",o:["Per capita income of different countries","Calorie intake","Expenditure on food","Population growth"],a:0},
+  // Section B: Calorie & Expenditure Criteria
+  {s:"Calorie & Expenditure Criteria",q:"As per Planning Commission (NITI Aayog), daily calorie requirement in rural areas is:",o:["2,100 calories","2,400 calories","3,000 calories","1,800 calories"],a:1},
+  {s:"Calorie & Expenditure Criteria",q:"Daily calorie requirement in urban areas as per Planning Commission is:",o:["2,400 calories","2,200 calories","2,100 calories","2,500 calories"],a:2},
+  {s:"Calorie & Expenditure Criteria",q:"People getting less than minimum calories are treated as living below:",o:["Richness line","Starvation/poverty line","Luxury line","Middle class line"],a:1},
+  {s:"Calorie & Expenditure Criteria",q:"Tendulkar Committee was headed by:",o:["Dr. D.R. Gadgil","Dr. B.N. Ganguli","Mr. Suresh Tendulkar","Dr. P.S. Lokanathan"],a:2},
+  {s:"Calorie & Expenditure Criteria",q:"As per Tendulkar Committee (2011-12 prices), poverty line for rural areas was:",o:["₹1,000 per month","₹816 per month","₹559 per month","₹368 per month"],a:1},
+  {s:"Calorie & Expenditure Criteria",q:"As per Tendulkar Committee (2011-12 prices), poverty line for urban areas was:",o:["₹816 per month","₹1,000 per month","₹559 per month","₹368 per month"],a:1},
+  // Section C: Relative Poverty & International Comparison
+  {s:"Relative Poverty & International Comparison",q:"Relative poverty treats a country as poor if its per capita income is:",o:["Higher than others","Quite less than others","Equal to others","None of the above"],a:1},
+  {s:"Relative Poverty & International Comparison",q:"In 2021, India's per capita income (on exchange rate basis) was:",o:["$2,150","$4,030","$11,880","$70,930"],a:0},
+  {s:"Relative Poverty & International Comparison",q:"In 2021, which country had the highest per capita income among the following?",o:["China","Japan","UK","USA"],a:3},
+  {s:"Relative Poverty & International Comparison",q:"As per World Development Report 2022, India's rank in per capita income was:",o:["100th","120th","148th","180th"],a:2},
+  {s:"Relative Poverty & International Comparison",q:"World average per capita income (2021) was approximately:",o:["$2,150","$12,026","$44,480","$70,930"],a:1},
+  // Section D: Poverty Line Concept
+  {s:"Poverty Line Concept",q:"Poverty line indicates the level of:",o:["Savings required","Purchasing power required to satisfy minimum needs","Investment required","Borrowing capacity"],a:1},
+  {s:"Poverty Line Concept",q:"People living above poverty line (APL) are:",o:["Considered poor","Not considered poor","Extremely poor","Below starvation line"],a:1},
+  {s:"Poverty Line Concept",q:"BPL stands for:",o:["Basic Poverty Limit","Below Poverty Line","Above Poverty Line","Below Purchasing Limit"],a:1},
+  {s:"Poverty Line Concept",q:"Poverty line divides population into:",o:["Two groups","Three groups","Four groups","Five groups"],a:0},
+  // Section E: History of Poverty Line
+  {s:"History of Poverty Line in India",q:"First attempt to determine poverty line in India was made in:",o:["1950","1962","1973","2004"],a:1},
+  {s:"History of Poverty Line in India",q:"The working group of 1962 recommended minimum consumption expenditure of ____ for rural areas (1960-61 prices).",o:["₹20 per month","₹25 per month","₹368 per month","₹559 per month"],a:0},
+  {s:"History of Poverty Line in India",q:"The 1962 working group recommended ____ for urban areas (1960-61 prices).",o:["₹20 per month","₹25 per month","₹368 per month","₹559 per month"],a:1},
+  {s:"History of Poverty Line in India",q:"In 2004-05, monthly expenditure for rural poverty line was:",o:["₹368","₹559","₹816","₹1,000"],a:0},
+  {s:"History of Poverty Line in India",q:"In 2004-05, monthly expenditure for urban poverty line was:",o:["₹368","₹559","₹816","₹1,000"],a:1},
+  {s:"History of Poverty Line in India",q:"As per international poverty line ($2.15/day), what % of India's population was BPL in 2021?",o:["21.9%","11.9%","46.5%","83%"],a:1},
+  {s:"History of Poverty Line in India",q:"As per World Development Report 2023, with poverty line of $3.65/day, ___ of India's population is BPL.",o:["11.9%","21.9%","46.5%","83%"],a:2},
+  {s:"History of Poverty Line in India",q:"With poverty line of $6.85/day, ___ of India's population is BPL as per World Development Report 2023.",o:["11.9%","21.9%","46.5%","83%"],a:3},
+  {s:"History of Poverty Line in India",q:"Basic Needs Approach defines poverty on the basis of:",o:["Only calorie intake","Only expenditure","Cost of fulfilling basic needs for a humane life","International comparison"],a:2},
+  {s:"History of Poverty Line in India",q:"The present official poverty line is criticised as a:",o:["Luxury line","Starvation line","Richness line","Middle class line"],a:1},
+  // Section F: Trends of Poverty
+  {s:"Trends of Poverty in India",q:"Number of poor persons in India in 1973-74 was approximately:",o:["25 crore","35 crore","40 crore","55 crore"],a:0},
+  {s:"Trends of Poverty in India",q:"Percentage of poor in total population in 1973-74 was:",o:["37.2%","54.9%","21.9%","29.8%"],a:1},
+  {s:"Trends of Poverty in India",q:"Number of poor persons in India in 2011-12 (Tendulkar Methodology) was:",o:["40.7 crore","35.47 crore","26.93 crore","25 crore"],a:2},
+  {s:"Trends of Poverty in India",q:"Out of total poor in 2011-12, rural poor were:",o:["5.28 crore","21.65 crore","26.93 crore","40.7 crore"],a:1},
+  {s:"Trends of Poverty in India",q:"Out of total poor in 2011-12, urban poor were:",o:["21.65 crore","26.93 crore","5.28 crore","40.7 crore"],a:2},
+  {s:"Trends of Poverty in India",q:"Percentage of poor in total population in 2011-12 (Tendulkar) was:",o:["54.9%","37.2%","29.8%","21.9%"],a:3},
+  // Section G: Rural-Urban Poverty
+  {s:"Rural-Urban Poverty Comparison",q:"Rural poverty percentage in 1973-74 (old poverty line) was:",o:["49.0%","56.4%","21.8%","25.7%"],a:1},
+  {s:"Rural-Urban Poverty Comparison",q:"Urban poverty percentage in 1973-74 (old poverty line) was:",o:["56.4%","21.8%","49.0%","25.7%"],a:2},
+  {s:"Rural-Urban Poverty Comparison",q:"Rural poverty percentage in 2011-12 (Tendulkar) was:",o:["13.7%","21.9%","25.7%","42.0%"],a:2},
+  {s:"Rural-Urban Poverty Comparison",q:"Urban poverty percentage in 2011-12 (Tendulkar) was:",o:["25.7%","21.9%","13.7%","42.0%"],a:2},
+  {s:"Rural-Urban Poverty Comparison",q:"Combined poverty percentage in 2011-12 (Tendulkar) was:",o:["25.7%","13.7%","21.9%","37.2%"],a:2},
+  {s:"Rural-Urban Poverty Comparison",q:"Poverty is higher in rural areas than urban areas because:",o:["Agriculture is highly mechanised","More employment in cities","Lack of opportunities, low productivity in agriculture","High wages in villages"],a:2},
+  // Section H: Inter-State
+  {s:"Inter-State Comparison",q:"Which state had the highest poverty percentage (combined) in 2011-12 as per Tendulkar?",o:["Bihar","Odisha","Chhattisgarh","Jharkhand"],a:2},
+  {s:"Inter-State Comparison",q:"In 2011-12, the poverty percentage in Bihar (combined) was:",o:["39.9%","37.0%","33.7%","32.6%"],a:2},
+  {s:"Inter-State Comparison",q:"In 2011-12, which state had the lowest poverty percentage among the following?",o:["Himachal Pradesh","Punjab","Haryana","Uttarakhand"],a:1},
+  {s:"Inter-State Comparison",q:"Himachal Pradesh poverty percentage (combined) in 2011-12 was:",o:["8.3%","8.1%","11.3%","11.2%"],a:1},
+  {s:"Inter-State Comparison",q:"In 2011-12, 53.2% of India's poor were concentrated in five states. Which is NOT among them?",o:["Bihar","Odisha","Madhya Pradesh","Punjab"],a:3},
+  {s:"Inter-State Comparison",q:"Rural poverty in Chhattisgarh (2011-12) was:",o:["24.8%","44.6%","39.9%","25.7%"],a:1},
+  {s:"Inter-State Comparison",q:"Urban poverty in Jharkhand (2011-12) was:",o:["40.8%","24.8%","37.0%","13.7%"],a:1},
+  // Section I: International
+  {s:"International Comparison of Poverty",q:"As per World Development Report 2023, average world population below poverty line ($2.15/day) is:",o:["11.9%","9%","1%","21.9%"],a:1},
+  {s:"International Comparison of Poverty",q:"Bangladesh's population below $2.15/day poverty line (2022) is:",o:["11.9%","9.6%","4.9%","1.0%"],a:1},
+  {s:"International Comparison of Poverty",q:"Pakistan's population below $2.15/day poverty line (2018) is:",o:["11.9%","9.6%","4.9%","1.0%"],a:2},
+  {s:"International Comparison of Poverty",q:"China's population below $2.15/day poverty line (2020) is:",o:["11.9%","9.6%","4.9%","0.1%"],a:3},
+  {s:"International Comparison of Poverty",q:"USA has less than ___ population below $2.15/day poverty line.",o:["1%","5%","10%","15%"],a:0},
+  // Section J: Causes
+  {s:"Causes of Poverty",q:"Which is the main cause of poverty in India according to the chapter?",o:["Heavy pressure of population","High economic growth","Low prices","High savings"],a:0},
+  {s:"Causes of Poverty",q:"As per census 2011, India's population growth rate was:",o:["2.5%","1.2%","1.9%","0.5%"],a:1},
+  {s:"Causes of Poverty",q:"In 2022-23, average rise in prices (inflation) was:",o:["2.5%","6.7%","10%","1.2%"],a:1},
+  {s:"Causes of Poverty",q:"Growth rate of Net Domestic Product (NDP) during planning period was:",o:["1.9%","5.1%","6.7%","10%"],a:1},
+  {s:"Causes of Poverty",q:"Population growth rate during planning period was:",o:["5.1%","1.9%","6.7%","1.2%"],a:1},
+  {s:"Causes of Poverty",q:"In December 2022, number of educated unemployed registered with employment exchanges was:",o:["1 crore","2.5 crore","4.57 crore","10 crore"],a:2},
+  {s:"Causes of Poverty",q:"Percentage of India's population dependent on agriculture is:",o:["17.3%","46.2%","70%","1.3%"],a:1},
+  {s:"Causes of Poverty",q:"Agriculture's contribution to national income is:",o:["46.2%","17.3%","70%","50%"],a:1},
+  {s:"Causes of Poverty",q:"In UK, percentage of population engaged in agriculture is:",o:["46.2%","17.3%","1.3%","0.7%"],a:2},
+  {s:"Causes of Poverty",q:"In USA, percentage of population engaged in agriculture is:",o:["46.2%","17.3%","1.3%","0.7%"],a:3},
+  {s:"Causes of Poverty",q:"Which is NOT a cause of poverty in India?",o:["Capital deficiency","Lack of entrepreneurs","High industrial growth","Outdated social institutions"],a:2},
+  {s:"Causes of Poverty",q:"Poor people waste money on social customs like:",o:["Investment","Marriage and festivals","Education","Healthcare"],a:1},
+  // Section K: Employment Generation Programmes
+  {s:"Employment Generation Programmes",q:"SGSY was launched in which year?",o:["1972","1999","2005","2011"],a:1},
+  {s:"Employment Generation Programmes",q:"SGSY was restructured into which scheme in 2011-12?",o:["MGNREGA","NRLM (Aajeevika)","SSRY","DBT"],a:1},
+  {s:"Employment Generation Programmes",q:"National Food for Work Programme runs in how many backward districts?",o:["100","150","200","600"],a:1},
+  {s:"Employment Generation Programmes",q:"SSRY was replaced by which scheme in September 2013?",o:["NRLM","MGNREGA","NULM","SGSY"],a:2},
+  {s:"Employment Generation Programmes",q:"NULM now stands for:",o:["National Urban Livelihood Mission","National Rural Livelihood Mission","National Universal Labour Mission","National Unemployment Limitation Mission"],a:0},
+  {s:"Employment Generation Programmes",q:"MGNREGA was enacted in which year?",o:["1999","2001","2005","2011"],a:2},
+  {s:"Employment Generation Programmes",q:"MGNREGA provides guaranteed wage employment of how many days per year?",o:["50 days","100 days","150 days","200 days"],a:1},
+  {s:"Employment Generation Programmes",q:"In 2022-23, how many households were provided job under MGNREGA?",o:["1 crore","2.5 crore","6.18 crore","10 crore"],a:2},
+  // Section L: Productive Assets
+  {s:"Programmes for Productive Assets",q:"Differential Rate of Interest Scheme was launched in:",o:["1962","1972","1999","2005"],a:1},
+  {s:"Programmes for Productive Assets",q:"Under Differential Rate of Interest Scheme, loans are given at which interest rate?",o:["4% per annum","10% per annum","15% per annum","20% per annum"],a:0},
+  {s:"Programmes for Productive Assets",q:"Pradhan Mantri Gramodya Yojana was introduced in:",o:["1972","1999","2001","2005"],a:2},
+  {s:"Programmes for Productive Assets",q:"This scheme provides concessional loans for purchase of:",o:["Cars","Milk-producing cattle","Television","Mobile phones"],a:1},
+  // Section M: Other Poverty Alleviation Programmes
+  {s:"Other Poverty Alleviation Programmes",q:"Indira Gandhi National Old Age Pension Scheme provides pension to persons above age:",o:["50 years","55 years","60 years","65 years"],a:2},
+  {s:"Other Poverty Alleviation Programmes",q:"Atal Pension Yojana was launched in:",o:["2011-12","2013-14","2015-16","2018-19"],a:2},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Atal Pension Yojana, minimum monthly pension ranges between:",o:["₹500 to ₹1,000","₹1,000 to ₹5,000","₹5,000 to ₹10,000","₹10,000 to ₹20,000"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Aam Aadmi Bima Yojana, in case of natural death, amount provided is:",o:["₹30,000","₹75,000","₹1,00,000","₹2,00,000"],a:0},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Antyodaya Anna Yojana, wheat is provided at ₹ ____ per kg.",o:["₹1","₹2","₹3","₹4.15"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Antyodaya Anna Yojana, rice is provided at ₹ ____ per kg.",o:["₹1","₹2","₹3","₹5.65"],a:2},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Targeted PDS, wheat is provided at ₹ ____ per kg.",o:["₹2","₹3","₹4.15","₹5.65"],a:2},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Targeted PDS, rice is provided at ₹ ____ per kg.",o:["₹2","₹3","₹4.15","₹5.65"],a:3},
+  {s:"Other Poverty Alleviation Programmes",q:"Ayushman Bharat provides health insurance of ₹ ____ per family per year.",o:["₹30,000","₹1 lakh","₹5 lakh","₹10 lakh"],a:2},
+  {s:"Other Poverty Alleviation Programmes",q:"National Means-cum-Merit Scholarship provides ₹ ____ per annum for class IX to XII.",o:["₹1,000","₹6,000","₹10,000","₹20,000"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Under National Food Security Act, foodgrains per person per month for priority households is:",o:["3 kg","5 kg","10 kg","35 kg"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Under National Food Security Act, coarse grains are provided at ₹ ____ per kg.",o:["₹1","₹2","₹3","₹4"],a:0},
+  {s:"Other Poverty Alleviation Programmes",q:"Direct Benefit Transfer Scheme started on:",o:["1st January 2011","1st January 2013","1st January 2015","1st January 2017"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Pradhan Mantri Jan Dhan Yojana was launched in:",o:["August 2014","August 2015","August 2016","August 2017"],a:0},
+  {s:"Other Poverty Alleviation Programmes",q:"By 22nd November 2023, how many bank accounts were opened under PMJDY?",o:["25 crore","50.99 crore","75 crore","100 crore"],a:1},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Pradhan Mantri Suraksha Bima Yojana, annual premium is:",o:["₹12","₹20","₹330","₹500"],a:0},
+  {s:"Other Poverty Alleviation Programmes",q:"Under Pradhan Mantri Jeevan Jyoti Bima Yojana, life insurance cover is:",o:["₹1 lakh","₹2 lakh","₹5 lakh","₹10 lakh"],a:1},
+  // Section N: Evaluation & Suggestions
+  {s:"Evaluation & Suggestions",q:"Which is a major failure of poverty alleviation programmes?",o:["Perfect implementation","Leakage of funds due to corruption","Full participation of poor","No overlapping schemes"],a:1},
+  {s:"Evaluation & Suggestions",q:"According to the chapter, economic growth should be:",o:["Exclusive","Inclusive","Slow","Capital-intensive"],a:1},
+  {s:"Evaluation & Suggestions",q:"Which technology is suggested for India to remove poverty?",o:["Capital-intensive only","Labour-intensive or intermediate technology","Western technology only","No technology"],a:1},
+  // Section O: Tendulkar Committee & Twelfth Plan
+  {s:"Tendulkar Committee & Twelfth Plan",q:"Tendulkar Committee submitted its report in:",o:["March 2009","December 2009","2011-12","2015"],a:1},
+  {s:"Tendulkar Committee & Twelfth Plan",q:"Twelfth Plan target for poverty reduction was to reduce poverty by:",o:["5 percentage points","10 percentage points","15 percentage points","20 percentage points"],a:1},
+  // Bonus
+  {s:"Bonus — High Scoring",q:"As per NSSO 2011-12, combined poverty percentage (Tendulkar) was:",o:["25.7%","13.7%","21.9%","29.8%"],a:2},
+  {s:"Bonus — High Scoring",q:"Which committee raised the poverty line in India?",o:["Gadgil Committee","Ganguli Committee","Tendulkar Committee","Lokanathan Committee"],a:2},
+  {s:"Bonus — High Scoring",q:"Under MGNREGA, wage employment is guaranteed in every:",o:["Financial year","Calendar year","Five year plan","Decade"],a:0},
+  {s:"Bonus — High Scoring",q:"Which scheme provides subsidised foodgrains to poorest of poor families?",o:["TPDS","Antyodaya Anna Yojana","DBT","MGNREGA"],a:1},
+  {s:"Bonus — High Scoring",q:"According to the chapter, poverty line fixed by Tendulkar Committee is:",o:["Sufficient for a luxurious life","Barely sufficient","Very high","More than middle class income"],a:1},
+];
+
+const letters = ['a','b','c','d'];
+const TOTAL = questions.length;
+let current=0, score=0, wrong=0, skipped=0, answers=[];
+let timerInterval=null, timeLeft=30, answered=false;
+
+const romanNums=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX','XXXI','XXXII','XXXIII','XXXIV','XXXV','XXXVI','XXXVII','XXXVIII','XXXIX','XL','XLI','XLII','XLIII','XLIV','XLV','XLVI','XLVII','XLVIII','XLIX','L','LI','LII','LIII','LIV','LV','LVI','LVII','LVIII','LIX','LX','LXI','LXII','LXIII','LXIV','LXV','LXVI','LXVII','LXVIII','LXIX','LXX','LXXI','LXXII','LXXIII','LXXIV','LXXV','LXXVI','LXXVII','LXXVIII','LXXIX','LXXX','LXXXI','LXXXII','LXXXIII','LXXXIV','LXXXV','LXXXVI','LXXXVII','LXXXVIII','LXXXIX','XC','XCI','XCII','XCIII','XCIV','XCV','XCVI','XCVII','XCVIII','XCIX','C','CI','CII','CIII','CIV','CV'];
+
+function show(id){['landing','quiz','results','review'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+
+function startQuiz(){current=0;score=0;wrong=0;skipped=0;answers=[];show('quiz');renderQuestion();}
+
+function renderQuestion(){
+  if(current>=TOTAL){endQuiz();return;}
+  answered=false;
+  const q=questions[current];
+  document.getElementById('qCounter').textContent=`Question ${current+1} of ${TOTAL}`;
+  document.getElementById('sectionLabel').textContent=`Section — ${q.s}`;
+  document.getElementById('qNum').textContent=`Question ${romanNums[current]||current+1}`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qCard').dataset.q=`Q.${current+1}`;
+  document.getElementById('progressBar').style.width=`${(current/TOTAL)*100}%`;
+  const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+  const box=document.getElementById('optionsBox');box.innerHTML='';
+  q.o.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';
+    div.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    div.onclick=()=>selectAnswer(i);box.appendChild(div);
+  });
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(timerInterval);timeLeft=30;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);if(!answered)timeUp();}},1000);
+}
+function updateTimerUI(){const b=document.getElementById('timerBadge');b.textContent=`⏳ ${timeLeft}s`;b.className='timer-badge'+(timeLeft<=8?' urgent':'');}
+
+function timeUp(){
+  if(answered)return;answered=true;skipped++;
+  answers.push({chosen:-1,correct:questions[current].a});
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  opts[questions[current].a].classList.add('correct');
+  showFeedback(false,true);
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function selectAnswer(idx){
+  if(answered)return;answered=true;clearInterval(timerInterval);
+  const q=questions[current];
+  const opts=document.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(idx===q.a){score++;opts[idx].classList.add('correct','selected');answers.push({chosen:idx,correct:q.a});showFeedback(true,false);}
+  else{wrong++;opts[idx].classList.add('wrong','selected');opts[q.a].classList.add('correct');answers.push({chosen:idx,correct:q.a});showFeedback(false,false);}
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function showFeedback(correct,skp){
+  const fb=document.getElementById('feedback');
+  if(skp){fb.className='feedback wrong-fb show';fb.textContent="⏳ Time's up! The correct answer has been revealed, my knight.";}
+  else if(correct){fb.className='feedback correct-fb show';const m=['✨ Brilliant! Her Majesty is delighted.','⚔ A worthy answer, champion!','♛ The throne of wisdom is thine.','🌟 Magnificent! Thou art worthy.','👑 Her Majesty smiles upon thee!'];fb.textContent=m[Math.floor(Math.random()*m.length)];}
+  else{fb.className='feedback wrong-fb show';const m=['💜 Alas, that is not the path.','🌑 The shadows mislead thee.','⚔ Study the royal scrolls harder.','📜 Her Majesty frowns, brave knight.','🗡 The correct path is now revealed.'];fb.textContent=m[Math.floor(Math.random()*m.length)];}
+}
+
+function skipQuestion(){if(answered)return;clearInterval(timerInterval);skipped++;answers.push({chosen:-1,correct:questions[current].a});answered=true;const opts=document.querySelectorAll('.option');opts.forEach(o=>o.classList.add('disabled'));opts[questions[current].a].classList.add('correct');showFeedback(false,true);document.getElementById('nextBtn').classList.remove('hidden');}
+
+function nextQuestion(){current++;renderQuestion();}
+
+function endQuiz(){
+  clearInterval(timerInterval);
+  const pct=Math.round((score/TOTAL)*100);
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('scoreRing').style.setProperty('--pct',`${pct*3.6}deg`);
+  document.getElementById('scoreBig').textContent=`${score}/${TOTAL}`;
+  document.getElementById('rCorrect').textContent=score;
+  document.getElementById('rWrong').textContent=wrong;
+  document.getElementById('rSkipped').textContent=skipped;
+  document.getElementById('rPct').textContent=pct+'%';
+  let title,msg;
+  if(pct>=90){title='♛ Grand Empress of Knowledge';msg='Thou hast conquered all! Her Majesty Mehul rises from her throne and bestows upon thee the highest royal honour. The scrolls of poverty bend to thy will, champion!';}
+  else if(pct>=75){title='⚔ Valiant Knight of the Realm';msg='A gallant performance, brave soul! Her Majesty sees great promise. Sharpen thy blade of knowledge and the throne shall be thine.';}
+  else if(pct>=60){title='🌟 Apprentice of the Royal Court';msg='A commendable effort. Her Majesty acknowledges thy dedication. Return to the scrolls, and thou shalt rise further.';}
+  else if(pct>=40){title='🗡 Squire in Training';msg='The journey is long, brave squire. Her Majesty commands thee to revisit the ancient texts. Do not lose heart.';}
+  else{title='📜 The Royal Summons';msg="Her Majesty Mehul has issued a decree — the scrolls of Poverty must be studied once more before thy next audience at court.";}
+  document.getElementById('verdictTitle').textContent=title;
+  document.getElementById('verdictMsg').textContent=msg;
+  show('results');
+}
+
+function showReview(){
+  const list=document.getElementById('reviewList');list.innerHTML='';
+  questions.forEach((q,i)=>{
+    const ans=answers[i];
+    const isCorrect=ans&&ans.chosen===ans.correct;
+    const wasSkipped=ans&&ans.chosen===-1;
+    const card=document.createElement('div');
+    card.className=`review-card ${isCorrect?'r-correct':'r-wrong'}`;
+    const tag=isCorrect?'✓ Correct':(wasSkipped?'⏭ Skipped':'✗ Wrong');
+    const optsHtml=q.o.map((opt,oi)=>{
+      let cls='ans-normal';
+      if(oi===q.a)cls='ans-correct';
+      else if(ans&&oi===ans.chosen&&oi!==q.a)cls='ans-wrong';
+      return`<div class="rev-opt ${cls}">${letters[oi]}) ${opt}</div>`;
+    }).join('');
+    card.innerHTML=`<span class="review-tag">${tag}</span><div class="review-q">Q${i+1}. ${q.q}</div><div class="review-opts">${optsHtml}</div>`;
+    list.appendChild(card);
+  });
+  show('review');
+}
+function showResults(){show('results');}
+function restartQuiz(){startQuiz();}
+
+// Stars
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');s.className='star';
+    const size=Math.random()*2.5+0.5;
+    s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${size}px;height:${size}px;animation-duration:${2+Math.random()*5}s;animation-delay:${Math.random()*6}s;`;
+    c.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
+
